@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De La Cruz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="De La Cruz, espacio de diseño. Ropa de mujer para el día y para salir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..600&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+<style>
+/* Portada */
+.portada { background: var(--durazno); overflow: hidden; }
+.portada .wrap { padding-block: var(--s-6) var(--s-7); }
+.escena { position: relative; display: grid; place-items: center; margin-top: var(--s-6); }
+.gigante { font-size: clamp(2.6rem, 12.4vw, 11.8rem); line-height: .82; letter-spacing: -0.035em; text-align: center; white-space: nowrap; }
+.foto-portada { position: absolute; top: 50%; left: 50%; width: clamp(120px, 17vw, 240px); aspect-ratio: 3/4; object-fit: cover; object-position: 50% 15%; transform: translate(-50%, -38%) rotate(-2deg); box-shadow: 0 30px 60px -30px rgba(51,35,28,.55); }
+.bajada { display: flex; justify-content: space-between; align-items: end; gap: var(--s-5); margin-top: var(--s-9); flex-wrap: wrap; }
+.bajada p { max-width: 30ch; font-size: var(--t-md); line-height: 1.25; }
+.bajada .acciones { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+
+.seccion .wrap { padding-block: var(--s-9) 0; }
+
+/* Categorías */
+.categorias { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+.cat { position: relative; display: block; overflow: hidden; aspect-ratio: 3/4; text-decoration: none; background: var(--arena); }
+.cat img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transition: transform 600ms var(--ease-out); }
+.cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,17,16,.7), rgba(20,17,16,0) 55%); }
+.cat span { position: absolute; left: var(--s-4); right: var(--s-4); bottom: var(--s-4); z-index: 1; color: var(--hueso); font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: var(--t-md); line-height: 1; letter-spacing: -0.01em; }
+@media (hover: hover) { .cat:hover img { transform: scale(1.04); } }
+
+/* Para salir */
+.noche { background: var(--noche); color: var(--hueso); margin-top: var(--s-9); }
+.noche .wrap { padding-block: var(--s-8); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--s-7); align-items: center; }
+.noche h2 { font-size: clamp(3rem, 9vw, 7.5rem); color: var(--durazno); }
+.noche .texto p { color: var(--arena); max-width: 34ch; margin-block: var(--s-5) var(--s-6); }
+.noche-fotos { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-3); align-items: end; }
+.noche-fotos a { display: block; overflow: hidden; }
+.noche-fotos img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 20%; }
+.noche-fotos a:last-child img { aspect-ratio: 3/4; }
+
+/* La tienda */
+.tienda { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-8); align-items: center; }
+.tienda-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.tienda-fotos img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 20%; }
+.tienda-fotos img:last-child { margin-top: var(--s-8); }
+.tienda h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-block: var(--s-3) var(--s-5); }
+.tienda h2 .acento { color: var(--caramelo); }
+.tienda p.cuerpo { color: var(--piedra); max-width: 48ch; }
+.tienda p.cuerpo + p.cuerpo { margin-top: var(--s-4); }
+
+/* Instagram */
+.ig { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-2); }
+.ig a { display: block; overflow: hidden; aspect-ratio: 1; }
+.ig img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transition: transform 600ms var(--ease-out), opacity 200ms ease; }
+@media (hover: hover) { .ig a:hover img { transform: scale(1.05); opacity: .9; } }
+
+/* Visitanos */
+.visitanos { background: var(--durazno); margin-top: var(--s-9); }
+.visitanos .wrap { padding-block: var(--s-8); display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: var(--s-6); align-items: start; }
+.visitanos h2 { font-size: clamp(2.4rem, 6vw, 4.5rem); }
+.dato h3 { font-size: var(--t-xs); letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--caramelo); margin-bottom: var(--s-2); }
+.dato p { font-size: var(--t-md); line-height: 1.3; }
+.dato .boton { margin-top: var(--s-5); }
+
+@media (max-width: 900px) {
+  .categorias { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .noche .wrap, .tienda, .visitanos .wrap { grid-template-columns: minmax(0, 1fr); }
+  .tienda { gap: var(--s-6); }
+  .ig { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .seccion .wrap { padding-block: var(--s-8) 0; }
+  .noche, .visitanos { margin-top: var(--s-8); }
+}
+@media (max-width: 480px) {
+  .gigante { font-size: 12.4vw; letter-spacing: -0.04em; }
+  .foto-portada { transform: translate(-50%, -30%) rotate(-2deg); }
+  .bajada { margin-top: calc(var(--s-9) + var(--s-5)); }
+  .cat span { font-size: var(--t-base); left: var(--s-3); bottom: var(--s-3); }
+}
+</style>
+</head>
+<body class="inicio" data-pagina="inicio">
+<header class="encabezado encabezado--durazno" data-encabezado></header>
+
+<main>
+  <section class="portada">
+    <div class="wrap">
+      <div class="escena">
+        <h1 class="display gigante">DE LA CRUZ</h1>
+        <img class="foto-portada" src="img/blusa-popelin.jpg" alt="Clienta con la blusa de popelín marrón en el probador">
+      </div>
+      <div class="bajada">
+        <p>Espacio de diseño. Ropa de mujer para el día y, sobre todo, <span class="acento">para salir</span>.</p>
+        <div class="acciones">
+          <a class="boton" href="catalogo.html">Ver la colección</a>
+          <a class="boton boton--borde" href="catalogo.html#para-salir">Para salir</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-nuevo">
+    <div class="wrap">
+      <div class="cabecera">
+        <h2 class="display" id="t-nuevo">Lo <span class="acento">nuevo</span></h2>
+        <a class="link-flecha" href="catalogo.html">Ver todo el catálogo</a>
+      </div>
+      <div class="grilla" data-grilla="nuevo" data-max="4"></div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-cat">
+    <div class="wrap">
+      <div class="cabecera">
+        <h2 class="display" id="t-cat">Categorías</h2>
+      </div>
+      <div class="categorias">
+        <a class="cat" href="catalogo.html#para-salir"><img src="img/top-volados.jpg" alt="" loading="lazy"><span>Para salir</span></a>
+        <a class="cat" href="catalogo.html#tops"><img src="img/blusa-hombros.jpg" alt="" loading="lazy"><span>Tops y blusas</span></a>
+        <a class="cat" href="catalogo.html#camperas"><img src="img/campera-marron.jpg" alt="" loading="lazy"><span>Camperas</span></a>
+        <a class="cat" href="catalogo.html#conjuntos"><img src="img/conjunto-arena.jpg" alt="" loading="lazy"><span>Conjuntos</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="noche" aria-labelledby="t-noche">
+    <div class="wrap">
+      <div class="texto">
+        <p class="eyebrow" style="color:var(--arena)">Colección</p>
+        <h2 class="display" id="t-noche">PARA<br>SALIR</h2>
+        <p>Cuero, charol y negro. Todo lo que buscás para el sábado a la noche.</p>
+        <a class="boton boton--claro" href="catalogo.html#para-salir">Ver todo</a>
+      </div>
+      <div class="noche-fotos">
+        <a href="producto.html#conjunto-charol"><img src="img/conjunto-charol.jpg" alt="Conjunto de charol negro" loading="lazy"></a>
+        <a href="producto.html#top-volados"><img src="img/top-volados.jpg" alt="Top negro con volados" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-tienda">
+    <div class="wrap">
+      <div class="tienda">
+        <div class="tienda-fotos">
+          <img src="img/conjunto-lunares-2.jpg" alt="Conjunto de lunares en el probador del local" loading="lazy">
+          <img src="img/campera-tachas.jpg" alt="Campera con tachas en el probador del local" loading="lazy">
+        </div>
+        <div>
+          <p class="eyebrow" style="color:var(--piedra)">La tienda</p>
+          <h2 class="display" id="t-tienda">Un espacio <span class="acento">de diseño</span></h2>
+          <p class="cuerpo">En De La Cruz elegimos cada prenda pensando en cómo te vas a sentir cuando te la pongas. Hay básicos para todos los días y mucha ropa para salir.</p>
+          <p class="cuerpo">Vení a probarte lo que quieras al local, o escribinos y te mandamos fotos, talles y stock por WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-ig">
+    <div class="wrap">
+      <div class="cabecera">
+        <h2 class="display" id="t-ig" style="font-size:clamp(1.15rem,4vw,2.6rem);overflow-wrap:anywhere;min-width:0">@delacruz_espaciodediseno</h2>
+        <a class="link-flecha" href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener">Seguinos en Instagram</a>
+      </div>
+      <div class="ig">
+        <a href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/conjunto-lunares-3.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/blusa-popelin-2.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/conjunto-charol.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/conjunto-arena-2.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/campera-marron.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/conjunto-lunares.jpg" alt="" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="visitanos" id="visitanos" aria-labelledby="t-visit">
+    <div class="wrap">
+      <h2 class="display" id="t-visit">Visitanos</h2>
+      <div class="dato">
+        <h3>Dirección</h3>
+        <p>Dirección de ejemplo 1234<br>Ciudad</p>
+      </div>
+      <div class="dato">
+        <h3>Horarios</h3>
+        <p>Lunes a sábado<br>de 10 a 20 h</p>
+        <a class="boton" data-wsp href="#">Escribinos por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie" data-pie></footer>
+<script src="js/productos.js"></script>
+<script src="js/app.js"></script>
+<script>document.querySelectorAll("[data-wsp]").forEach(function (a) { a.href = DLC.linkWhatsapp("Hola! Quería hacer una consulta."); a.target = "_blank"; a.rel = "noopener"; });</script>
+</body>
+</html>
