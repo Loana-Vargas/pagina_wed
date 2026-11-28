@@ -11,28 +11,60 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..600&display=swap">
 <link rel="stylesheet" href="css/estilos.css">
 <style>
-/* Portada: nombre gigante arriba y dos paneles verticales (video o fotos en movimiento), uno por prenda */
-.portada { background: var(--durazno); overflow: hidden; }
-.portada .wrap { padding-block: var(--s-5) var(--s-7); }
-.gigante { font-size: clamp(2.6rem, 12.4vw, 11.8rem); line-height: .82; letter-spacing: -0.035em; white-space: nowrap; text-align: center; }
-.escenario { display: grid; grid-template-columns: minmax(0, .52fr) minmax(0, .52fr) minmax(0, 1fr); gap: var(--s-4); margin-top: var(--s-6); align-items: end; }
-.panel { position: relative; display: block; overflow: hidden; aspect-ratio: 9 / 16; background: var(--espresso); text-decoration: none; color: var(--hueso); }
-.panel img, .panel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
-.panel img { opacity: 0; transform: scale(1.08); transition: opacity 1200ms ease, transform 7000ms linear; }
-.panel img.activa { opacity: 1; transform: scale(1); }
-.panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,17,16,.6), rgba(20,17,16,0) 40%); pointer-events: none; }
-.panel .rotulo { pointer-events: none; position: absolute; left: var(--s-4); right: var(--s-4); bottom: var(--s-4); z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); font-size: var(--t-sm); }
-.panel .rotulo b { font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: var(--t-md); line-height: 1; letter-spacing: -0.01em; }
-.panel .rotulo span { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.panel:nth-child(2) { margin-bottom: var(--s-7); }
-.pausa { position: absolute; top: var(--s-3); right: var(--s-3); z-index: 2; width: 36px; height: 36px; border-radius: 999px; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; background: rgba(246,240,231,.85); color: var(--espresso); opacity: 0; transition: opacity 200ms ease, transform 160ms var(--ease-out); }
-.pausa:active { transform: scale(0.92); }
-.pausa svg { width: 14px; height: 14px; fill: currentColor; }
-.panel:hover .pausa, .pausa:focus-visible, .panel.pausado .pausa { opacity: 1; }
-@media (hover: none) { .pausa { opacity: .85; } }
-.portada-texto { display: grid; gap: var(--s-5); align-content: end; padding-left: var(--s-4); padding-bottom: var(--s-2); }
-.portada-texto p { font-size: var(--t-md); line-height: 1.25; max-width: 22ch; }
-.portada-texto .acciones { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+/* Portada: una prenda por vez al centro, el fondo toma un color de la paleta por prenda,
+   título a la izquierda, precio y talles a la derecha, y la siguiente prenda abajo a la derecha. */
+:root { --esc-fondo: var(--espresso); --esc-tinta: var(--hueso); --esc-acento: var(--durazno); }
+body.inicio::before { background: var(--esc-fondo); transition: background-color 700ms ease; }
+.encabezado--escena { background: var(--esc-fondo); color: var(--esc-tinta); border-bottom-color: transparent; transition: background-color 700ms ease, color 700ms ease; }
+.escena { position: relative; overflow: hidden; background: var(--esc-fondo); color: var(--esc-tinta); transition: background-color 700ms ease, color 700ms ease; }
+.escena-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: var(--s-7); padding-block: var(--s-6) var(--s-5); min-height: min(calc(100svh - 64px), 820px); }
+.marca-fondo { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); font-size: clamp(3rem, 13vw, 13.5rem); line-height: .8; white-space: nowrap; color: var(--esc-tinta); opacity: .07; pointer-events: none; user-select: none; transition: color 700ms ease; }
+
+.escena-izq { grid-column: 1; grid-row: 1; align-self: center; display: grid; gap: var(--s-5); max-width: 26rem; }
+.escena-izq .eyebrow { color: var(--esc-acento); transition: color 700ms ease; }
+.escena-izq h1 { font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: .9; }
+.escena-izq h1 .acento { color: var(--esc-acento); transition: color 700ms ease; font-weight: 400; }
+.escena-izq p.bajada { opacity: .8; max-width: 34ch; }
+.escena-izq .acciones { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+.boton--escena { background: var(--esc-tinta); color: var(--esc-fondo); transition: transform 160ms var(--ease-out), background-color 700ms ease, color 700ms ease; }
+.boton--escena-borde { background: transparent; color: var(--esc-tinta); box-shadow: inset 0 0 0 1.5px currentColor; transition: transform 160ms var(--ease-out), color 700ms ease; }
+
+.escena-centro { grid-column: 2; grid-row: 1 / span 2; align-self: center; position: relative; height: clamp(420px, calc(100svh - 150px), 720px); aspect-ratio: 9 / 16; max-width: 100%; }
+.medio { position: absolute; inset: 0; display: block; overflow: hidden; opacity: 0; transform: translateY(14px) scale(.97); transition: opacity 500ms ease, transform 700ms var(--ease-out); pointer-events: none; box-shadow: 0 40px 80px -40px rgba(20, 17, 16, .7); }
+.medio.activo { opacity: 1; transform: none; pointer-events: auto; }
+.medio img, .medio video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+
+.escena-der { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; text-align: right; display: grid; gap: var(--s-4); justify-items: end; }
+.escena-der .nombre { font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: var(--t-lg); line-height: 1; letter-spacing: -0.02em; }
+.escena-der .precio { font-family: var(--f-display); font-stretch: 112%; font-weight: 600; font-size: var(--t-xl); line-height: 1; font-variant-numeric: tabular-nums; }
+.escena-der .talles { display: flex; gap: var(--s-2); }
+.escena-der .talles span { min-width: 40px; height: 40px; display: grid; place-items: center; padding-inline: var(--s-2); border-radius: 999px; box-shadow: inset 0 0 0 1.5px currentColor; font-size: var(--t-sm); opacity: .85; }
+.escena-der .rotulo-talles { font-size: var(--t-xs); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; opacity: .7; }
+.cambia { transition: opacity 250ms ease, transform 350ms var(--ease-out); }
+.saliendo .cambia { opacity: 0; transform: translateY(6px); }
+
+.escena-pie { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: var(--s-5); padding-top: var(--s-5); }
+.redes { display: flex; gap: var(--s-4); font-size: var(--t-sm); }
+.redes a { text-decoration: none; opacity: .8; }
+@media (hover: hover) { .redes a:hover { opacity: 1; } }
+.control { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: var(--s-4); }
+.contador { font-size: var(--t-xs); letter-spacing: .14em; font-variant-numeric: tabular-nums; display: grid; gap: var(--s-2); min-width: 72px; }
+.barra { height: 2px; background: color-mix(in srgb, var(--esc-tinta) 25%, transparent); overflow: hidden; }
+.barra i { display: block; height: 100%; width: 100%; background: var(--esc-tinta); transform-origin: left; transform: scaleX(0); }
+.barra i.corre { animation: barra var(--intervalo, 6s) linear forwards; }
+.escena:hover .barra i.corre, .escena:focus-within .barra i.corre { animation-play-state: paused; }
+@keyframes barra { to { transform: scaleX(1); } }
+.wsp-flotante { transition: transform 160ms var(--ease-out), opacity 250ms ease; }
+body.en-escena .wsp-flotante { opacity: 0; transform: translateY(10px); pointer-events: none; }
+.flecha { width: 44px; height: 44px; border-radius: 999px; border: 0; cursor: pointer; display: grid; place-items: center; background: transparent; color: var(--esc-tinta); box-shadow: inset 0 0 0 1.5px currentColor; transition: transform 160ms var(--ease-out), color 700ms ease; }
+.flecha:active { transform: scale(.92); }
+.flecha svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.siguiente { display: flex; align-items: center; gap: var(--s-3); border: 0; background: none; padding: 0; color: inherit; cursor: pointer; text-align: right; }
+.siguiente .mini { width: 56px; aspect-ratio: 3 / 4; overflow: hidden; flex: none; transition: transform 300ms var(--ease-out); }
+.siguiente .mini img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.siguiente small { display: block; font-size: var(--t-xs); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.siguiente b { font-size: var(--t-sm); font-weight: 600; }
+@media (hover: hover) { .siguiente:hover .mini { transform: translateY(-3px); } }
 
 .seccion .wrap { padding-block: var(--s-9) 0; }
 
@@ -79,9 +111,18 @@
 .dato .boton { margin-top: var(--s-5); }
 
 @media (max-width: 900px) {
-  .escenario { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .panel:nth-child(2) { margin-bottom: var(--s-6); }
-  .portada-texto { grid-column: 1 / -1; padding-left: 0; margin-top: var(--s-3); }
+  .escena-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: var(--s-4); row-gap: var(--s-5); min-height: 0; padding-block: var(--s-5); }
+  .escena-izq { grid-column: 1 / -1; grid-row: 1; max-width: none; gap: var(--s-4); }
+  .escena-izq p.bajada, .escena-izq .acciones { display: none; }
+  .escena-centro { grid-column: 1 / -1; grid-row: 2; justify-self: center; height: min(52svh, 520px); }
+  .escena-der { grid-column: 1; grid-row: 3; justify-self: start; text-align: left; justify-items: start; gap: var(--s-2); }
+  .escena-der .talles, .escena-der .rotulo-talles { display: none; }
+  .escena-der .nombre { font-size: var(--t-md); }
+  .escena-der .precio { font-size: var(--t-lg); }
+  .escena-pie { grid-column: 2; grid-row: 3; grid-template-columns: minmax(0, 1fr); padding-top: 0; align-self: end; }
+  .redes, .siguiente { display: none; }
+  .control { grid-column: 1; }
+  .marca-fondo { top: 52%; }
   .categorias { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
   .noche .wrap, .tienda, .visitanos .wrap { grid-template-columns: minmax(0, 1fr); }
   .tienda { gap: var(--s-6); }
@@ -90,37 +131,46 @@
   .noche, .visitanos { margin-top: var(--s-8); }
 }
 @media (max-width: 480px) {
-  .gigante { font-size: 12.4vw; letter-spacing: -0.04em; }
-  .panel .rotulo { left: var(--s-3); right: var(--s-3); bottom: var(--s-3); flex-direction: column; gap: 2px; }
-  .panel .rotulo b { font-size: var(--t-base); }
   .cat span { font-size: var(--t-base); left: var(--s-3); bottom: var(--s-3); }
 }
 </style>
 </head>
 <body class="inicio" data-pagina="inicio">
-<header class="encabezado encabezado--durazno" data-encabezado></header>
+<header class="encabezado encabezado--escena" data-encabezado></header>
 
 <main>
-  <section class="portada">
-    <div class="wrap">
-      <h1 class="display gigante">DE LA CRUZ</h1>
-      <div class="escenario">
-        <!-- data-video: ruta del video. Sin video se alternan las fotos. -->
-        <a class="panel" href="producto.html#vestido-nube" data-video="video/vestido-nube.mp4">
-          <img class="activa" src="img/vestido-nube.jpg" alt="Vestido Nube">
-          <span class="rotulo"><b>Vestido Nube</b><span>$ 72.900</span></span>
-        </a>
-        <a class="panel" href="producto.html#conjunto-lunares" data-video="video/conjunto-lunares.mp4">
-          <img class="activa" src="img/poster-lunares.jpg" alt="Conjunto Lunares">
-          <span class="rotulo"><b>Conjunto Lunares</b><span>$ 54.900</span></span>
-        </a>
-        <div class="portada-texto">
-          <p class="eyebrow" style="font-size:var(--t-xs);color:var(--caramelo)">Nueva temporada</p>
-          <p>Espacio de diseño. Ropa de mujer para el día y, sobre todo, <span class="acento">para salir</span>.</p>
-          <div class="acciones">
-            <a class="boton" href="catalogo.html">Ver la colección</a>
-            <a class="boton boton--borde" href="catalogo.html#para-salir">Para salir</a>
-          </div>
+  <section class="escena" data-escena aria-roledescription="carrusel" aria-label="Prendas destacadas">
+    <div class="wrap escena-grid">
+      <div class="display marca-fondo" aria-hidden="true">DE LA CRUZ</div>
+      <div class="escena-izq">
+        <p class="eyebrow">Nueva temporada</p>
+        <h1 class="display">Hecha para <span class="acento">salir</span></h1>
+        <p class="bajada">Espacio de diseño. Ropa de mujer para el día y, sobre todo, para la noche.</p>
+        <div class="acciones">
+          <a class="boton boton--escena" href="catalogo.html">Ver la colección</a>
+          <a class="boton boton--escena-borde" data-ver href="producto.html">Ver prenda</a>
+        </div>
+      </div>
+      <div class="escena-centro" data-medios></div>
+      <div class="escena-der" aria-live="polite">
+        <p class="nombre cambia" data-nombre></p>
+        <p class="precio cambia" data-precio></p>
+        <p class="rotulo-talles cambia">Talles</p>
+        <div class="talles cambia" data-talles></div>
+      </div>
+      <div class="escena-pie">
+        <div class="redes">
+          <a href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener">Instagram</a>
+          <a data-wsp href="#">WhatsApp</a>
+        </div>
+        <div class="control">
+          <button type="button" class="flecha" data-ant aria-label="Prenda anterior"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+          <div class="contador"><span data-contador>01 / 04</span><span class="barra"><i data-barra></i></span></div>
+          <button type="button" class="flecha" data-sig aria-label="Prenda siguiente"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+          <button type="button" class="siguiente" data-proxima aria-label="Ver la siguiente prenda">
+            <span><small>Siguiente</small><b data-prox-nombre></b></span>
+            <span class="mini"><img data-prox-img alt=""></span>
+          </button>
         </div>
       </div>
     </div>
@@ -220,56 +270,108 @@
 <script src="js/app.js"></script>
 <script>document.querySelectorAll("[data-wsp]").forEach(function (a) { a.href = DLC.linkWhatsapp("Hola! Quería hacer una consulta."); a.target = "_blank"; a.rel = "noopener"; });</script>
 <script>
-// Portada: video si hay uno cargado; si no, las fotos de cada prenda se van alternando.
+// Portada: carrusel de prendas. Cada una tiñe el fondo con un color de la paleta.
 (function () {
+  var C = getComputedStyle(document.documentElement);
+  var tok = function (n) { return C.getPropertyValue(n).trim(); };
+  var escenas = [
+    { id: "conjunto-lunares", video: "video/conjunto-lunares.mp4", poster: "img/poster-lunares.jpg", fondo: "--espresso", tinta: "--hueso", acento: "--durazno" },
+    { id: "blusa-popelin", foto: "img/blusa-popelin.jpg", fondo: "--durazno", tinta: "--espresso", acento: "--caramelo" },
+    { id: "vestido-nube", video: "video/vestido-nube.mp4", poster: "img/vestido-nube.jpg", fondo: "--noche", tinta: "--hueso", acento: "--durazno" },
+    { id: "conjunto-arena", foto: "img/conjunto-arena.jpg", fondo: "--arena", tinta: "--espresso", acento: "--espresso" }
+  ];
+  var INTERVALO = 6500;
   var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var icoPausa = '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>';
-  var icoPlay = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 3 1.5z"/></svg>';
-  document.querySelectorAll(".panel").forEach(function (panel, n) {
-    var src = panel.dataset.video;
-    if (src) {
-      var poster = panel.querySelector("img");
+  var raiz = document.querySelector("[data-escena]");
+  var medios = raiz.querySelector("[data-medios]");
+  var $ = function (q) { return raiz.querySelector(q); };
+  var prod = function (id) { return DLC.productos.filter(function (p) { return p.id === id; })[0]; };
+
+  escenas.forEach(function (e, i) {
+    var p = prod(e.id); e.p = p;
+    var a = document.createElement("a");
+    a.className = "medio"; a.href = "producto.html#" + e.id; a.setAttribute("aria-label", p.nombre);
+    if (e.video) {
       var v = document.createElement("video");
-      v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata";
-      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
-      v.poster = poster.src; v.src = src;
-      poster.replaceWith(v);
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "pausa";
-      panel.appendChild(b);
-      var pintar = function () {
-        var parado = v.paused;
-        b.innerHTML = parado ? icoPlay : icoPausa;
-        b.setAttribute("aria-label", parado ? "Reproducir video" : "Pausar video");
-        panel.classList.toggle("pausado", parado);
-      };
-      var elegido = !quieto; // la persona puede pausarlo
-      b.addEventListener("click", function (e) {
-        e.preventDefault(); e.stopPropagation();
-        elegido = v.paused;
-        if (v.paused) v.play().catch(function () {}); else v.pause();
-      });
-      v.addEventListener("play", pintar); v.addEventListener("pause", pintar);
-      // Solo se reproduce cuando está en pantalla
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting && elegido) v.play().catch(function () {}); else if (!e.isIntersecting) v.pause();
-        });
-      }, { threshold: 0.25 }).observe(v);
-      pintar();
-      return;
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = i === 0 ? "auto" : "metadata";
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+      v.poster = e.poster; v.src = e.video;
+      a.appendChild(v); e.v = v;
+    } else {
+      var img = document.createElement("img");
+      img.src = e.foto; img.alt = p.nombre; a.appendChild(img);
     }
-    var fotos = panel.querySelectorAll("img");
-    if (quieto || fotos.length < 2) return;
-    var i = 0;
-    setTimeout(function () {
-      setInterval(function () {
-        fotos[i].classList.remove("activa");
-        i = (i + 1) % fotos.length;
-        fotos[i].classList.add("activa");
-      }, 4200);
-    }, n * 2100);
+    a.tabIndex = -1; a.setAttribute("aria-hidden", "true");
+    medios.appendChild(a); e.el = a;
   });
+
+  var actual = -1, timer = null, barra = $("[data-barra]");
+  var dos = function (n) { return (n < 10 ? "0" : "") + n; };
+
+  function mostrar(i) {
+    i = (i + escenas.length) % escenas.length;
+    if (i === actual) return;
+    var e = escenas[i], prev = escenas[actual];
+    var r = document.documentElement.style;
+    r.setProperty("--esc-fondo", tok(e.fondo));
+    r.setProperty("--esc-tinta", tok(e.tinta));
+    r.setProperty("--esc-acento", tok(e.acento));
+    if (prev) { prev.el.classList.remove("activo"); prev.el.tabIndex = -1; prev.el.setAttribute("aria-hidden", "true"); if (prev.v) prev.v.pause(); }
+    e.el.classList.add("activo"); e.el.tabIndex = 0; e.el.removeAttribute("aria-hidden");
+    if (e.v && !quieto) { e.v.currentTime = 0; e.v.play().catch(function () {}); }
+
+    var der = $(".escena-der");
+    der.classList.add("saliendo");
+    setTimeout(function () {
+      $("[data-nombre]").textContent = e.p.nombre;
+      $("[data-precio]").textContent = DLC.precio(e.p.precio);
+      $("[data-talles]").innerHTML = e.p.talles.map(function (t) { return "<span>" + t + "</span>"; }).join("");
+      der.classList.remove("saliendo");
+    }, prev ? 220 : 0);
+
+    $("[data-ver]").href = "producto.html#" + e.id;
+    $("[data-contador]").textContent = dos(i + 1) + " / " + dos(escenas.length);
+    var n = escenas[(i + 1) % escenas.length];
+    $("[data-prox-nombre]").textContent = n.p.nombre;
+    $("[data-prox-img]").src = n.poster || n.foto;
+    actual = i;
+    reiniciar();
+  }
+
+  function reiniciar() {
+    barra.classList.remove("corre");
+    clearTimeout(timer);
+    if (quieto) return;
+    void barra.offsetWidth; // reinicia la animación
+    barra.style.setProperty("--intervalo", INTERVALO + "ms");
+    barra.classList.add("corre");
+  }
+  // El avance lo marca el final de la barra, así respeta la pausa al pasar el mouse.
+  barra.addEventListener("animationend", function () { mostrar(actual + 1); });
+
+  $("[data-sig]").addEventListener("click", function () { mostrar(actual + 1); });
+  $("[data-ant]").addEventListener("click", function () { mostrar(actual - 1); });
+  $("[data-proxima]").addEventListener("click", function () { mostrar(actual + 1); });
+  raiz.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowRight") mostrar(actual + 1);
+    if (ev.key === "ArrowLeft") mostrar(actual - 1);
+  });
+  // Deslizar en el celular
+  var x0 = null;
+  medios.addEventListener("touchstart", function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+  medios.addEventListener("touchend", function (ev) {
+    if (x0 === null) return;
+    var dx = ev.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) mostrar(actual + (dx < 0 ? 1 : -1));
+  });
+  // Pausar el video si la portada sale de pantalla
+  new IntersectionObserver(function (es) {
+    document.body.classList.toggle("en-escena", es[0].isIntersecting);
+    var e = escenas[actual]; if (!e || !e.v) return;
+    if (es[0].isIntersecting && !quieto) e.v.play().catch(function () {}); else e.v.pause();
+  }, { threshold: 0.2 }).observe(raiz);
+
+  mostrar(0);
 })();
 </script>
 </body>
