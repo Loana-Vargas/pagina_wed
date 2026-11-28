@@ -10,6 +10,12 @@ window.DLC = {
   ],
   productos: [
     {
+      id: "vestido-nube", nombre: "Vestido Nube", precio: 72900, nuevo: true,
+      categorias: ["para-salir"], colores: ["Gris y negro"], talles: ["S", "M", "L"],
+      fotos: ["vestido-nube", "vestido-nube-2"],
+      descripcion: "Vestido largo de tul estampado efecto batik, escote profundo con breteles cruzados, aberturas en la cintura y tajo."
+    },
+    {
       id: "conjunto-charol", nombre: "Conjunto Charol", precio: 64900, nuevo: true,
       categorias: ["para-salir", "conjuntos"], colores: ["Negro"], talles: ["S", "M", "L"],
       fotos: ["conjunto-charol"],

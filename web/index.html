@@ -15,16 +15,21 @@
 .portada { background: var(--durazno); overflow: hidden; }
 .portada .wrap { padding-block: var(--s-5) var(--s-7); }
 .gigante { font-size: clamp(2.6rem, 12.4vw, 11.8rem); line-height: .82; letter-spacing: -0.035em; white-space: nowrap; text-align: center; }
-.escenario { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, .85fr) minmax(0, 1fr); gap: var(--s-3); margin-top: var(--s-6); align-items: end; }
-.panel { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: var(--espresso); text-decoration: none; color: var(--hueso); }
+.escenario { display: grid; grid-template-columns: minmax(0, .52fr) minmax(0, .52fr) minmax(0, 1fr); gap: var(--s-4); margin-top: var(--s-6); align-items: end; }
+.panel { position: relative; display: block; overflow: hidden; aspect-ratio: 9 / 16; background: var(--espresso); text-decoration: none; color: var(--hueso); }
 .panel img, .panel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .panel img { opacity: 0; transform: scale(1.08); transition: opacity 1200ms ease, transform 7000ms linear; }
 .panel img.activa { opacity: 1; transform: scale(1); }
 .panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,17,16,.6), rgba(20,17,16,0) 40%); pointer-events: none; }
-.panel .rotulo { position: absolute; left: var(--s-4); right: var(--s-4); bottom: var(--s-4); z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); font-size: var(--t-sm); }
+.panel .rotulo { pointer-events: none; position: absolute; left: var(--s-4); right: var(--s-4); bottom: var(--s-4); z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); font-size: var(--t-sm); }
 .panel .rotulo b { font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: var(--t-md); line-height: 1; letter-spacing: -0.01em; }
 .panel .rotulo span { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.panel:nth-child(2) { margin-bottom: var(--s-8); }
+.panel:nth-child(2) { margin-bottom: var(--s-7); }
+.pausa { position: absolute; top: var(--s-3); right: var(--s-3); z-index: 2; width: 36px; height: 36px; border-radius: 999px; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; background: rgba(246,240,231,.85); color: var(--espresso); opacity: 0; transition: opacity 200ms ease, transform 160ms var(--ease-out); }
+.pausa:active { transform: scale(0.92); }
+.pausa svg { width: 14px; height: 14px; fill: currentColor; }
+.panel:hover .pausa, .pausa:focus-visible, .panel.pausado .pausa { opacity: 1; }
+@media (hover: none) { .pausa { opacity: .85; } }
 .portada-texto { display: grid; gap: var(--s-5); align-content: end; padding-left: var(--s-4); padding-bottom: var(--s-2); }
 .portada-texto p { font-size: var(--t-md); line-height: 1.25; max-width: 22ch; }
 .portada-texto .acciones { display: flex; gap: var(--s-3); flex-wrap: wrap; }
@@ -100,17 +105,14 @@
     <div class="wrap">
       <h1 class="display gigante">DE LA CRUZ</h1>
       <div class="escenario">
-        <!-- Para usar un video: poner la ruta en data-video (ej. "video/lunares.mp4"). Mientras tanto se muestran las fotos en movimiento. -->
-        <a class="panel" href="producto.html#conjunto-lunares" data-video="">
-          <img class="activa" src="img/conjunto-lunares.jpg" alt="Conjunto Lunares">
-          <img src="img/conjunto-lunares-3.jpg" alt="" aria-hidden="true">
-          <img src="img/conjunto-lunares-2.jpg" alt="" aria-hidden="true">
-          <span class="rotulo"><b>Conjunto Lunares</b><span>$ 54.900</span></span>
+        <!-- data-video: ruta del video. Sin video se alternan las fotos. -->
+        <a class="panel" href="producto.html#vestido-nube" data-video="video/vestido-nube.mp4">
+          <img class="activa" src="img/vestido-nube.jpg" alt="Vestido Nube">
+          <span class="rotulo"><b>Vestido Nube</b><span>$ 72.900</span></span>
         </a>
-        <a class="panel" href="producto.html#blusa-popelin" data-video="">
-          <img class="activa" src="img/blusa-popelin.jpg" alt="Blusa Popelín">
-          <img src="img/blusa-popelin-2.jpg" alt="" aria-hidden="true">
-          <span class="rotulo"><b>Blusa Popelín</b><span>$ 32.900</span></span>
+        <a class="panel" href="producto.html#conjunto-lunares" data-video="video/conjunto-lunares.mp4">
+          <img class="activa" src="img/poster-lunares.jpg" alt="Conjunto Lunares">
+          <span class="rotulo"><b>Conjunto Lunares</b><span>$ 54.900</span></span>
         </a>
         <div class="portada-texto">
           <p class="eyebrow" style="font-size:var(--t-xs);color:var(--caramelo)">Nueva temporada</p>
@@ -221,15 +223,40 @@
 // Portada: video si hay uno cargado; si no, las fotos de cada prenda se van alternando.
 (function () {
   var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var icoPausa = '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>';
+  var icoPlay = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 3 1.5z"/></svg>';
   document.querySelectorAll(".panel").forEach(function (panel, n) {
     var src = panel.dataset.video;
     if (src) {
+      var poster = panel.querySelector("img");
       var v = document.createElement("video");
-      v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !quieto;
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata";
       v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
-      v.poster = panel.querySelector("img").src;
-      panel.querySelectorAll("img").forEach(function (i) { i.remove(); });
-      panel.insertBefore(v, panel.firstChild);
+      v.poster = poster.src; v.src = src;
+      poster.replaceWith(v);
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pausa";
+      panel.appendChild(b);
+      var pintar = function () {
+        var parado = v.paused;
+        b.innerHTML = parado ? icoPlay : icoPausa;
+        b.setAttribute("aria-label", parado ? "Reproducir video" : "Pausar video");
+        panel.classList.toggle("pausado", parado);
+      };
+      var elegido = !quieto; // la persona puede pausarlo
+      b.addEventListener("click", function (e) {
+        e.preventDefault(); e.stopPropagation();
+        elegido = v.paused;
+        if (v.paused) v.play().catch(function () {}); else v.pause();
+      });
+      v.addEventListener("play", pintar); v.addEventListener("pause", pintar);
+      // Solo se reproduce cuando está en pantalla
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && elegido) v.play().catch(function () {}); else if (!e.isIntersecting) v.pause();
+        });
+      }, { threshold: 0.25 }).observe(v);
+      pintar();
       return;
     }
     var fotos = panel.querySelectorAll("img");
