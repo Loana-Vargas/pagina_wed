@@ -11,15 +11,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..600&display=swap">
 <link rel="stylesheet" href="css/estilos.css">
 <style>
-/* Portada */
+/* Portada: nombre gigante arriba y dos paneles verticales (video o fotos en movimiento), uno por prenda */
 .portada { background: var(--durazno); overflow: hidden; }
-.portada .wrap { padding-block: var(--s-6) var(--s-7); }
-.escena { position: relative; display: grid; place-items: center; margin-top: var(--s-6); }
-.gigante { font-size: clamp(2.6rem, 12.4vw, 11.8rem); line-height: .82; letter-spacing: -0.035em; text-align: center; white-space: nowrap; }
-.foto-portada { position: absolute; top: 50%; left: 50%; width: clamp(120px, 17vw, 240px); aspect-ratio: 3/4; object-fit: cover; object-position: 50% 15%; transform: translate(-50%, -38%) rotate(-2deg); box-shadow: 0 30px 60px -30px rgba(51,35,28,.55); }
-.bajada { display: flex; justify-content: space-between; align-items: end; gap: var(--s-5); margin-top: var(--s-9); flex-wrap: wrap; }
-.bajada p { max-width: 30ch; font-size: var(--t-md); line-height: 1.25; }
-.bajada .acciones { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+.portada .wrap { padding-block: var(--s-5) var(--s-7); }
+.gigante { font-size: clamp(2.6rem, 12.4vw, 11.8rem); line-height: .82; letter-spacing: -0.035em; white-space: nowrap; text-align: center; }
+.escenario { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, .85fr) minmax(0, 1fr); gap: var(--s-3); margin-top: var(--s-6); align-items: end; }
+.panel { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: var(--espresso); text-decoration: none; color: var(--hueso); }
+.panel img, .panel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.panel img { opacity: 0; transform: scale(1.08); transition: opacity 1200ms ease, transform 7000ms linear; }
+.panel img.activa { opacity: 1; transform: scale(1); }
+.panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,17,16,.6), rgba(20,17,16,0) 40%); pointer-events: none; }
+.panel .rotulo { position: absolute; left: var(--s-4); right: var(--s-4); bottom: var(--s-4); z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); font-size: var(--t-sm); }
+.panel .rotulo b { font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: var(--t-md); line-height: 1; letter-spacing: -0.01em; }
+.panel .rotulo span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.panel:nth-child(2) { margin-bottom: var(--s-8); }
+.portada-texto { display: grid; gap: var(--s-5); align-content: end; padding-left: var(--s-4); padding-bottom: var(--s-2); }
+.portada-texto p { font-size: var(--t-md); line-height: 1.25; max-width: 22ch; }
+.portada-texto .acciones { display: flex; gap: var(--s-3); flex-wrap: wrap; }
 
 .seccion .wrap { padding-block: var(--s-9) 0; }
 
@@ -66,6 +74,9 @@
 .dato .boton { margin-top: var(--s-5); }
 
 @media (max-width: 900px) {
+  .escenario { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .panel:nth-child(2) { margin-bottom: var(--s-6); }
+  .portada-texto { grid-column: 1 / -1; padding-left: 0; margin-top: var(--s-3); }
   .categorias { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
   .noche .wrap, .tienda, .visitanos .wrap { grid-template-columns: minmax(0, 1fr); }
   .tienda { gap: var(--s-6); }
@@ -75,8 +86,8 @@
 }
 @media (max-width: 480px) {
   .gigante { font-size: 12.4vw; letter-spacing: -0.04em; }
-  .foto-portada { transform: translate(-50%, -30%) rotate(-2deg); }
-  .bajada { margin-top: calc(var(--s-9) + var(--s-5)); }
+  .panel .rotulo { left: var(--s-3); right: var(--s-3); bottom: var(--s-3); flex-direction: column; gap: 2px; }
+  .panel .rotulo b { font-size: var(--t-base); }
   .cat span { font-size: var(--t-base); left: var(--s-3); bottom: var(--s-3); }
 }
 </style>
@@ -87,15 +98,27 @@
 <main>
   <section class="portada">
     <div class="wrap">
-      <div class="escena">
-        <h1 class="display gigante">DE LA CRUZ</h1>
-        <img class="foto-portada" src="img/blusa-popelin.jpg" alt="Clienta con la blusa de popelín marrón en el probador">
-      </div>
-      <div class="bajada">
-        <p>Espacio de diseño. Ropa de mujer para el día y, sobre todo, <span class="acento">para salir</span>.</p>
-        <div class="acciones">
-          <a class="boton" href="catalogo.html">Ver la colección</a>
-          <a class="boton boton--borde" href="catalogo.html#para-salir">Para salir</a>
+      <h1 class="display gigante">DE LA CRUZ</h1>
+      <div class="escenario">
+        <!-- Para usar un video: poner la ruta en data-video (ej. "video/lunares.mp4"). Mientras tanto se muestran las fotos en movimiento. -->
+        <a class="panel" href="producto.html#conjunto-lunares" data-video="">
+          <img class="activa" src="img/conjunto-lunares.jpg" alt="Conjunto Lunares">
+          <img src="img/conjunto-lunares-3.jpg" alt="" aria-hidden="true">
+          <img src="img/conjunto-lunares-2.jpg" alt="" aria-hidden="true">
+          <span class="rotulo"><b>Conjunto Lunares</b><span>$ 54.900</span></span>
+        </a>
+        <a class="panel" href="producto.html#blusa-popelin" data-video="">
+          <img class="activa" src="img/blusa-popelin.jpg" alt="Blusa Popelín">
+          <img src="img/blusa-popelin-2.jpg" alt="" aria-hidden="true">
+          <span class="rotulo"><b>Blusa Popelín</b><span>$ 32.900</span></span>
+        </a>
+        <div class="portada-texto">
+          <p class="eyebrow" style="font-size:var(--t-xs);color:var(--caramelo)">Nueva temporada</p>
+          <p>Espacio de diseño. Ropa de mujer para el día y, sobre todo, <span class="acento">para salir</span>.</p>
+          <div class="acciones">
+            <a class="boton" href="catalogo.html">Ver la colección</a>
+            <a class="boton boton--borde" href="catalogo.html#para-salir">Para salir</a>
+          </div>
         </div>
       </div>
     </div>
@@ -194,5 +217,33 @@
 <script src="js/productos.js"></script>
 <script src="js/app.js"></script>
 <script>document.querySelectorAll("[data-wsp]").forEach(function (a) { a.href = DLC.linkWhatsapp("Hola! Quería hacer una consulta."); a.target = "_blank"; a.rel = "noopener"; });</script>
+<script>
+// Portada: video si hay uno cargado; si no, las fotos de cada prenda se van alternando.
+(function () {
+  var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".panel").forEach(function (panel, n) {
+    var src = panel.dataset.video;
+    if (src) {
+      var v = document.createElement("video");
+      v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !quieto;
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+      v.poster = panel.querySelector("img").src;
+      panel.querySelectorAll("img").forEach(function (i) { i.remove(); });
+      panel.insertBefore(v, panel.firstChild);
+      return;
+    }
+    var fotos = panel.querySelectorAll("img");
+    if (quieto || fotos.length < 2) return;
+    var i = 0;
+    setTimeout(function () {
+      setInterval(function () {
+        fotos[i].classList.remove("activa");
+        i = (i + 1) % fotos.length;
+        fotos[i].classList.add("activa");
+      }, 4200);
+    }, n * 2100);
+  });
+})();
+</script>
 </body>
 </html>
