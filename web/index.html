@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De La Cruz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="De La Cruz, espacio de diseño. Ropa de mujer para el día y para salir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..600&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+<style>
+/* Portada: una prenda por vez al centro, el fondo toma un color de la paleta por prenda,
+   título a la izquierda, precio y talles a la derecha, y la siguiente prenda abajo a la derecha. */
+:root { --esc-fondo: var(--espresso); --esc-tinta: var(--hueso); --esc-acento: var(--durazno); }
+body.inicio::before { background: var(--esc-fondo); transition: background-color 700ms ease; }
+.encabezado--escena { background: var(--esc-fondo); color: var(--esc-tinta); border-bottom-color: transparent; transition: background-color 700ms ease, color 700ms ease; }
+.escena { position: relative; overflow: hidden; background: var(--esc-fondo); color: var(--esc-tinta); transition: background-color 700ms ease, color 700ms ease; }
+.escena-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: var(--s-7); padding-block: var(--s-6) var(--s-5); min-height: min(calc(100svh - 64px), 820px); }
+.marca-fondo { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); font-size: clamp(3rem, 13vw, 13.5rem); line-height: .8; white-space: nowrap; color: var(--esc-tinta); opacity: .07; pointer-events: none; user-select: none; transition: color 700ms ease; }
+
+.escena-izq { grid-column: 1; grid-row: 1; align-self: center; display: grid; gap: var(--s-5); max-width: 26rem; }
+.escena-izq .eyebrow { color: var(--esc-acento); transition: color 700ms ease; }
+.escena-izq h1 { font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: .9; }
+.escena-izq h1 .acento { color: var(--esc-acento); transition: color 700ms ease; font-weight: 400; }
+.escena-izq p.bajada { opacity: .8; max-width: 34ch; }
+.escena-izq .acciones { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+.boton--escena { background: var(--esc-tinta); color: var(--esc-fondo); transition: transform 160ms var(--ease-out), background-color 700ms ease, color 700ms ease; }
+.boton--escena-borde { background: transparent; color: var(--esc-tinta); box-shadow: inset 0 0 0 1.5px currentColor; transition: transform 160ms var(--ease-out), color 700ms ease; }
+
+.escena-centro { grid-column: 2; grid-row: 1 / span 2; align-self: center; position: relative; height: clamp(420px, calc(100svh - 150px), 720px); aspect-ratio: 9 / 16; max-width: 100%; }
+.medio { position: absolute; inset: 0; display: block; overflow: hidden; opacity: 0; transform: translateY(14px) scale(.97); transition: opacity 500ms ease, transform 700ms var(--ease-out); pointer-events: none; box-shadow: 0 40px 80px -40px rgba(20, 17, 16, .7); }
+.medio.activo { opacity: 1; transform: none; pointer-events: auto; }
+.medio img, .medio video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+
+.escena-der { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; text-align: right; display: grid; gap: var(--s-4); justify-items: end; }
+.escena-der .nombre { font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: var(--t-lg); line-height: 1; letter-spacing: -0.02em; }
+.escena-der .precio { font-family: var(--f-display); font-stretch: 112%; font-weight: 600; font-size: var(--t-xl); line-height: 1; font-variant-numeric: tabular-nums; }
+.escena-der .talles { display: flex; gap: var(--s-2); }
+.escena-der .talles span { min-width: 40px; height: 40px; display: grid; place-items: center; padding-inline: var(--s-2); border-radius: 999px; box-shadow: inset 0 0 0 1.5px currentColor; font-size: var(--t-sm); opacity: .85; }
+.escena-der .rotulo-talles { font-size: var(--t-xs); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; opacity: .7; }
+.cambia { transition: opacity 250ms ease, transform 350ms var(--ease-out); }
+.saliendo .cambia { opacity: 0; transform: translateY(6px); }
+
+.escena-pie { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: var(--s-5); padding-top: var(--s-5); }
+.redes { display: flex; gap: var(--s-4); font-size: var(--t-sm); }
+.redes a { text-decoration: none; opacity: .8; }
+@media (hover: hover) { .redes a:hover { opacity: 1; } }
+.control { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: var(--s-4); }
+.contador { font-size: var(--t-xs); letter-spacing: .14em; font-variant-numeric: tabular-nums; display: grid; gap: var(--s-2); min-width: 72px; }
+.barra { height: 2px; background: color-mix(in srgb, var(--esc-tinta) 25%, transparent); overflow: hidden; }
+.barra i { display: block; height: 100%; width: 100%; background: var(--esc-tinta); transform-origin: left; transform: scaleX(0); }
+.barra i.corre { animation: barra var(--intervalo, 6s) linear forwards; }
+.escena:hover .barra i.corre, .escena:focus-within .barra i.corre { animation-play-state: paused; }
+@keyframes barra { to { transform: scaleX(1); } }
+.wsp-flotante { transition: transform 160ms var(--ease-out), opacity 250ms ease; }
+body.en-escena .wsp-flotante { opacity: 0; transform: translateY(10px); pointer-events: none; }
+.flecha { width: 44px; height: 44px; border-radius: 999px; border: 0; cursor: pointer; display: grid; place-items: center; background: transparent; color: var(--esc-tinta); box-shadow: inset 0 0 0 1.5px currentColor; transition: transform 160ms var(--ease-out), color 700ms ease; }
+.flecha:active { transform: scale(.92); }
+.flecha svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.siguiente { display: flex; align-items: center; gap: var(--s-3); border: 0; background: none; padding: 0; color: inherit; cursor: pointer; text-align: right; }
+.siguiente .mini { width: 56px; aspect-ratio: 3 / 4; overflow: hidden; flex: none; transition: transform 300ms var(--ease-out); }
+.siguiente .mini img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.siguiente small { display: block; font-size: var(--t-xs); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.siguiente b { font-size: var(--t-sm); font-weight: 600; }
+@media (hover: hover) { .siguiente:hover .mini { transform: translateY(-3px); } }
+
+.seccion .wrap { padding-block: var(--s-9) 0; }
+
+/* Categorías */
+.categorias { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+.cat { position: relative; display: block; overflow: hidden; aspect-ratio: 3/4; text-decoration: none; background: var(--arena); }
+.cat img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transition: transform 600ms var(--ease-out); }
+.cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,17,16,.7), rgba(20,17,16,0) 55%); }
+.cat span { position: absolute; left: var(--s-4); right: var(--s-4); bottom: var(--s-4); z-index: 1; color: var(--hueso); font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: var(--t-md); line-height: 1; letter-spacing: -0.01em; }
+@media (hover: hover) { .cat:hover img { transform: scale(1.04); } }
+
+/* Para salir */
+.noche { background: var(--noche); color: var(--hueso); margin-top: var(--s-9); }
+.noche .wrap { padding-block: var(--s-8); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--s-7); align-items: center; }
+.noche h2 { font-size: clamp(3rem, 9vw, 7.5rem); color: var(--durazno); }
+.noche .texto p { color: var(--arena); max-width: 34ch; margin-block: var(--s-5) var(--s-6); }
+.noche-fotos { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-3); align-items: end; }
+.noche-fotos a { display: block; overflow: hidden; }
+.noche-fotos img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 20%; }
+.noche-fotos a:last-child img { aspect-ratio: 3/4; }
+
+/* La tienda */
+.tienda { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-8); align-items: center; }
+.tienda-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.tienda-fotos img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 20%; }
+.tienda-fotos img:last-child { margin-top: var(--s-8); }
+.tienda h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-block: var(--s-3) var(--s-5); }
+.tienda h2 .acento { color: var(--caramelo); }
+.tienda p.cuerpo { color: var(--piedra); max-width: 48ch; }
+.tienda p.cuerpo + p.cuerpo { margin-top: var(--s-4); }
+
+/* Instagram */
+.ig { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-2); }
+.ig a { display: block; overflow: hidden; aspect-ratio: 1; }
+.ig img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transition: transform 600ms var(--ease-out), opacity 200ms ease; }
+@media (hover: hover) { .ig a:hover img { transform: scale(1.05); opacity: .9; } }
+
+/* Visitanos */
+.visitanos { background: var(--durazno); margin-top: var(--s-9); }
+.visitanos .wrap { padding-block: var(--s-8); display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: var(--s-6); align-items: start; }
+.visitanos h2 { font-size: clamp(2.4rem, 6vw, 4.5rem); }
+.dato h3 { font-size: var(--t-xs); letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--caramelo); margin-bottom: var(--s-2); }
+.dato p { font-size: var(--t-md); line-height: 1.3; }
+.dato .boton { margin-top: var(--s-5); }
+
+@media (max-width: 900px) {
+  .escena-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: var(--s-4); row-gap: var(--s-5); min-height: 0; padding-block: var(--s-5); }
+  .escena-izq { grid-column: 1 / -1; grid-row: 1; max-width: none; gap: var(--s-4); }
+  .escena-izq p.bajada, .escena-izq .acciones { display: none; }
+  .escena-centro { grid-column: 1 / -1; grid-row: 2; justify-self: center; height: min(52svh, 520px); }
+  .escena-der { grid-column: 1; grid-row: 3; justify-self: start; text-align: left; justify-items: start; gap: var(--s-2); }
+  .escena-der .talles, .escena-der .rotulo-talles { display: none; }
+  .escena-der .nombre { font-size: var(--t-md); }
+  .escena-der .precio { font-size: var(--t-lg); }
+  .escena-pie { grid-column: 2; grid-row: 3; grid-template-columns: minmax(0, 1fr); padding-top: 0; align-self: end; }
+  .redes, .siguiente { display: none; }
+  .control { grid-column: 1; }
+  .marca-fondo { top: 52%; }
+  .categorias { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .noche .wrap, .tienda, .visitanos .wrap { grid-template-columns: minmax(0, 1fr); }
+  .tienda { gap: var(--s-6); }
+  .ig { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .seccion .wrap { padding-block: var(--s-8) 0; }
+  .noche, .visitanos { margin-top: var(--s-8); }
+}
+@media (max-width: 480px) {
+  .cat span { font-size: var(--t-base); left: var(--s-3); bottom: var(--s-3); }
+}
+</style>
+</head>
+<body class="inicio" data-pagina="inicio">
+<header class="encabezado encabezado--escena" data-encabezado></header>
+
+<main>
+  <section class="escena" data-escena aria-roledescription="carrusel" aria-label="Prendas destacadas">
+    <div class="wrap escena-grid">
+      <div class="display marca-fondo" aria-hidden="true">DE LA CRUZ</div>
+      <div class="escena-izq">
+        <p class="eyebrow">Nueva temporada</p>
+        <h1 class="display">Hecha para <span class="acento">salir</span></h1>
+        <p class="bajada">Espacio de diseño. Ropa de mujer para el día y, sobre todo, para la noche.</p>
+        <div class="acciones">
+          <a class="boton boton--escena" href="catalogo.html">Ver la colección</a>
+          <a class="boton boton--escena-borde" data-ver href="producto.html">Ver prenda</a>
+        </div>
+      </div>
+      <div class="escena-centro" data-medios></div>
+      <div class="escena-der" aria-live="polite">
+        <p class="nombre cambia" data-nombre></p>
+        <p class="precio cambia" data-precio></p>
+        <p class="rotulo-talles cambia">Talles</p>
+        <div class="talles cambia" data-talles></div>
+      </div>
+      <div class="escena-pie">
+        <div class="redes">
+          <a href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener">Instagram</a>
+          <a data-wsp href="#">WhatsApp</a>
+        </div>
+        <div class="control">
+          <button type="button" class="flecha" data-ant aria-label="Prenda anterior"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+          <div class="contador"><span data-contador>01 / 04</span><span class="barra"><i data-barra></i></span></div>
+          <button type="button" class="flecha" data-sig aria-label="Prenda siguiente"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+          <button type="button" class="siguiente" data-proxima aria-label="Ver la siguiente prenda">
+            <span><small>Siguiente</small><b data-prox-nombre></b></span>
+            <span class="mini"><img data-prox-img alt=""></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-nuevo">
+    <div class="wrap">
+      <div class="cabecera">
+        <h2 class="display" id="t-nuevo">Lo <span class="acento">nuevo</span></h2>
+        <a class="link-flecha" href="catalogo.html">Ver todo el catálogo</a>
+      </div>
+      <div class="grilla" data-grilla="nuevo" data-max="4"></div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-cat">
+    <div class="wrap">
+      <div class="cabecera">
+        <h2 class="display" id="t-cat">Categorías</h2>
+      </div>
+      <div class="categorias">
+        <a class="cat" href="catalogo.html#para-salir"><img src="img/top-volados.jpg" alt="" loading="lazy"><span>Para salir</span></a>
+        <a class="cat" href="catalogo.html#tops"><img src="img/blusa-hombros.jpg" alt="" loading="lazy"><span>Tops y blusas</span></a>
+        <a class="cat" href="catalogo.html#camperas"><img src="img/campera-marron.jpg" alt="" loading="lazy"><span>Camperas</span></a>
+        <a class="cat" href="catalogo.html#conjuntos"><img src="img/conjunto-arena.jpg" alt="" loading="lazy"><span>Conjuntos</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="noche" aria-labelledby="t-noche">
+    <div class="wrap">
+      <div class="texto">
+        <p class="eyebrow" style="color:var(--arena)">Colección</p>
+        <h2 class="display" id="t-noche">PARA<br>SALIR</h2>
+        <p>Cuero, charol y negro. Todo lo que buscás para el sábado a la noche.</p>
+        <a class="boton boton--claro" href="catalogo.html#para-salir">Ver todo</a>
+      </div>
+      <div class="noche-fotos">
+        <a href="producto.html#conjunto-charol"><img src="img/conjunto-charol.jpg" alt="Conjunto de charol negro" loading="lazy"></a>
+        <a href="producto.html#top-volados"><img src="img/top-volados.jpg" alt="Top negro con volados" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-tienda">
+    <div class="wrap">
+      <div class="tienda">
+        <div class="tienda-fotos">
+          <img src="img/conjunto-lunares-2.jpg" alt="Conjunto de lunares en el probador del local" loading="lazy">
+          <img src="img/campera-tachas.jpg" alt="Campera con tachas en el probador del local" loading="lazy">
+        </div>
+        <div>
+          <p class="eyebrow" style="color:var(--piedra)">La tienda</p>
+          <h2 class="display" id="t-tienda">Un espacio <span class="acento">de diseño</span></h2>
+          <p class="cuerpo">En De La Cruz elegimos cada prenda pensando en cómo te vas a sentir cuando te la pongas. Hay básicos para todos los días y mucha ropa para salir.</p>
+          <p class="cuerpo">Vení a probarte lo que quieras al local, o escribinos y te mandamos fotos, talles y stock por WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-ig">
+    <div class="wrap">
+      <div class="cabecera">
+        <h2 class="display" id="t-ig" style="font-size:clamp(1.15rem,4vw,2.6rem);overflow-wrap:anywhere;min-width:0">@delacruz_espaciodediseno</h2>
+        <a class="link-flecha" href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener">Seguinos en Instagram</a>
+      </div>
+      <div class="ig">
+        <a href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/conjunto-lunares-3.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/blusa-popelin-2.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/conjunto-charol.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/conjunto-arena-2.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/campera-marron.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/delacruz_espaciodediseno/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/conjunto-lunares.jpg" alt="" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="visitanos" id="visitanos" aria-labelledby="t-visit">
+    <div class="wrap">
+      <h2 class="display" id="t-visit">Visitanos</h2>
+      <div class="dato">
+        <h3>Dirección</h3>
+        <p>Dirección de ejemplo 1234<br>Ciudad</p>
+      </div>
+      <div class="dato">
+        <h3>Horarios</h3>
+        <p>Lunes a sábado<br>de 10 a 20 h</p>
+        <a class="boton" data-wsp href="#">Escribinos por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie" data-pie></footer>
+<script src="js/productos.js"></script>
+<script src="js/app.js"></script>
+<script>document.querySelectorAll("[data-wsp]").forEach(function (a) { a.href = DLC.linkWhatsapp("Hola! Quería hacer una consulta."); a.target = "_blank"; a.rel = "noopener"; });</script>
+<script>
+// Portada: carrusel de prendas. Cada una tiñe el fondo con un color de la paleta.
+(function () {
+  var C = getComputedStyle(document.documentElement);
+  var tok = function (n) { return C.getPropertyValue(n).trim(); };
+  var escenas = [
+    { id: "conjunto-lunares", video: "video/conjunto-lunares.mp4", poster: "img/poster-lunares.jpg", fondo: "--espresso", tinta: "--hueso", acento: "--durazno" },
+    { id: "blusa-popelin", foto: "img/blusa-popelin.jpg", fondo: "--durazno", tinta: "--espresso", acento: "--caramelo" },
+    { id: "vestido-nube", video: "video/vestido-nube.mp4", poster: "img/vestido-nube.jpg", fondo: "--noche", tinta: "--hueso", acento: "--durazno" },
+    { id: "conjunto-arena", foto: "img/conjunto-arena.jpg", fondo: "--arena", tinta: "--espresso", acento: "--espresso" }
+  ];
+  var INTERVALO = 6500;
+  var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var raiz = document.querySelector("[data-escena]");
+  var medios = raiz.querySelector("[data-medios]");
+  var $ = function (q) { return raiz.querySelector(q); };
+  var prod = function (id) { return DLC.productos.filter(function (p) { return p.id === id; })[0]; };
+
+  escenas.forEach(function (e, i) {
+    var p = prod(e.id); e.p = p;
+    var a = document.createElement("a");
+    a.className = "medio"; a.href = "producto.html#" + e.id; a.setAttribute("aria-label", p.nombre);
+    if (e.video) {
+      var v = document.createElement("video");
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = i === 0 ? "auto" : "metadata";
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+      v.poster = e.poster; v.src = e.video;
+      a.appendChild(v); e.v = v;
+    } else {
+      var img = document.createElement("img");
+      img.src = e.foto; img.alt = p.nombre; a.appendChild(img);
+    }
+    a.tabIndex = -1; a.setAttribute("aria-hidden", "true");
+    medios.appendChild(a); e.el = a;
+  });
+
+  var actual = -1, timer = null, barra = $("[data-barra]");
+  var dos = function (n) { return (n < 10 ? "0" : "") + n; };
+
+  function mostrar(i) {
+    i = (i + escenas.length) % escenas.length;
+    if (i === actual) return;
+    var e = escenas[i], prev = escenas[actual];
+    var r = document.documentElement.style;
+    r.setProperty("--esc-fondo", tok(e.fondo));
+    r.setProperty("--esc-tinta", tok(e.tinta));
+    r.setProperty("--esc-acento", tok(e.acento));
+    if (prev) { prev.el.classList.remove("activo"); prev.el.tabIndex = -1; prev.el.setAttribute("aria-hidden", "true"); if (prev.v) prev.v.pause(); }
+    e.el.classList.add("activo"); e.el.tabIndex = 0; e.el.removeAttribute("aria-hidden");
+    if (e.v && !quieto) { e.v.currentTime = 0; e.v.play().catch(function () {}); }
+
+    var der = $(".escena-der");
+    der.classList.add("saliendo");
+    setTimeout(function () {
+      $("[data-nombre]").textContent = e.p.nombre;
+      $("[data-precio]").textContent = DLC.precio(e.p.precio);
+      $("[data-talles]").innerHTML = e.p.talles.map(function (t) { return "<span>" + t + "</span>"; }).join("");
+      der.classList.remove("saliendo");
+    }, prev ? 220 : 0);
+
+    $("[data-ver]").href = "producto.html#" + e.id;
+    $("[data-contador]").textContent = dos(i + 1) + " / " + dos(escenas.length);
+    var n = escenas[(i + 1) % escenas.length];
+    $("[data-prox-nombre]").textContent = n.p.nombre;
+    $("[data-prox-img]").src = n.poster || n.foto;
+    actual = i;
+    reiniciar();
+  }
+
+  function reiniciar() {
+    barra.classList.remove("corre");
+    clearTimeout(timer);
+    if (quieto) return;
+    void barra.offsetWidth; // reinicia la animación
+    barra.style.setProperty("--intervalo", INTERVALO + "ms");
+    barra.classList.add("corre");
+  }
+  // El avance lo marca el final de la barra, así respeta la pausa al pasar el mouse.
+  barra.addEventListener("animationend", function () { mostrar(actual + 1); });
+
+  $("[data-sig]").addEventListener("click", function () { mostrar(actual + 1); });
+  $("[data-ant]").addEventListener("click", function () { mostrar(actual - 1); });
+  $("[data-proxima]").addEventListener("click", function () { mostrar(actual + 1); });
+  raiz.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowRight") mostrar(actual + 1);
+    if (ev.key === "ArrowLeft") mostrar(actual - 1);
+  });
+  // Deslizar en el celular
+  var x0 = null;
+  medios.addEventListener("touchstart", function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+  medios.addEventListener("touchend", function (ev) {
+    if (x0 === null) return;
+    var dx = ev.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) mostrar(actual + (dx < 0 ? 1 : -1));
+  });
+  // Pausar el video si la portada sale de pantalla
+  new IntersectionObserver(function (es) {
+    document.body.classList.toggle("en-escena", es[0].isIntersecting);
+    var e = escenas[actual]; if (!e || !e.v) return;
+    if (es[0].isIntersecting && !quieto) e.v.play().catch(function () {}); else e.v.pause();
+  }, { threshold: 0.2 }).observe(raiz);
+
+  mostrar(0);
+})();
+</script>
+</body>
+</html>

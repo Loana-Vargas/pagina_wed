@@ -1,0 +1,34 @@
+/* Identidad De La Cruz: tokens de diseño (propuesta, pendiente de aprobación) */
+:root {
+  /* Color */
+  --durazno: #F9D9B3;   /* fondo del logo: color de marca, bloques grandes */
+  --caramelo: #996438;  /* letras del logo: acento, solo texto grande o fondos */
+  --espresso: #33231C;  /* texto principal y secciones oscuras */
+  --noche: #141110;     /* sección "para salir" */
+  --arena: #C9B497;     /* fondos de producto */
+  --hueso: #F6F0E7;     /* fondo general */
+  --piedra: #6B645A;    /* texto secundario */
+
+  /* Tipografía (Google Fonts) */
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;     /* font-stretch 125%, peso 800-850 */
+  --f-acento: "Bodoni Moda", "Didot", Georgia, serif;               /* cursiva, 1-2 palabras por pantalla */
+  --f-texto: "Archivo", "Helvetica Neue", Arial, sans-serif;        /* font-stretch 100%, peso 400-600 */
+
+  /* Escala tipográfica: 1.333 sobre 17px */
+  --t-xs: 0.8125rem;  /* 13 */
+  --t-sm: 0.9375rem;  /* 15 */
+  --t-base: 1.0625rem;/* 17 */
+  --t-md: 1.4167rem;  /* 23 */
+  --t-lg: 1.889rem;   /* 30 */
+  --t-xl: 2.518rem;   /* 40 */
+  --t-2xl: 3.357rem;  /* 54 */
+  --t-hero: clamp(2.6rem, 12.2vw, 11.5rem);
+
+  /* Espaciado */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 72px; --s-9: 112px;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --dur-press: 160ms;
+}
