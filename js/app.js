@@ -14,30 +14,76 @@
     ITEMS[id] = { id, cat, group: g, name: o.name, desc: o.desc || '', price: o.price ?? g.price, unit: o.unit || '' };
   })));
 
-  // ---------- Intro ----------
+  // ---------- Intro con scroll ----------
+  // El avance del scroll dentro de la sección (0 a 1) arma las capas, corta el sándwich y muestra la marca.
+  // Todo depende de la posición, así que al subir se desarma igual.
   const intro = $('#intro');
-  function endIntro() {
-    if (intro.classList.contains('is-gone')) return;
-    intro.classList.add('is-leaving');
-    document.body.classList.remove('is-intro');
-    setTimeout(() => document.body.classList.add('is-ready'), 220);
-    setTimeout(() => intro.classList.add('is-gone'), 800);
+  const tpl = $('#sw');
+  $$('.half', intro).forEach(h => h.appendChild(tpl.cloneNode(true)).removeAttribute('id'));
+  const layers = $$('.half .lay', intro);
+  const halfL = $('.half--l', intro), halfR = $('.half--r', intro);
+  const shadow = $('.intro__shadow', intro);
+  const brand = $('.intro__brand', intro);
+  const cue = $('#introCue');
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  function paintIntro(p) {
+    // capas: cada una entra en su tramo (la de abajo ya está al empezar)
+    layers.forEach(el => {
+      const i = +el.style.getPropertyValue('--i');
+      const t = i === 0 ? 1 : easeOut(clamp((p - 0.04 - (i - 1) * 0.1) / 0.14));
+      el.style.opacity = t;
+      el.style.transform = `translateY(${(1 - t) * -150}px)`;
+    });
+    const filled = clamp(p / 0.5);
+    shadow.style.transform = `scaleX(${0.55 + filled * 0.45})`;
+    shadow.style.transformOrigin = '200px 268px';
+    // corte
+    const c = easeInOut(clamp((p - 0.58) / 0.22));
+    const d = window.innerWidth < 600 ? 44 : 150;
+    halfL.setAttribute('transform', `translate(${-d * c} 0) rotate(${-6 * c} 200 250)`);
+    halfR.setAttribute('transform', `translate(${d * c} 0) rotate(${6 * c} 200 250)`);
+    // marca
+    const m = easeOut(clamp((p - 0.7) / 0.16));
+    brand.style.opacity = m;
+    brand.style.transform = `translate(-50%, -50%) scale(${0.9 + m * 0.1})`;
+    cue.style.opacity = 1 - clamp(p / 0.06);
+  }
+
+  let ticking = false;
+  function onIntroScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const r = intro.getBoundingClientRect();
+      const span = r.height - window.innerHeight;
+      paintIntro(span > 0 ? clamp(-r.top / span) : 1);
+    });
   }
   if (reduced) {
-    intro.classList.add('is-gone');
-    document.body.classList.remove('is-intro');
-    document.body.classList.add('is-ready');
+    paintIntro(1);
   } else {
-    setTimeout(() => intro.classList.add('is-cut'), 1300);
-    setTimeout(endIntro, 2700);
-    $('#skipIntro').addEventListener('click', endIntro);
-    intro.addEventListener('click', endIntro);
-    window.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') endIntro(); }, { once: true });
+    window.addEventListener('scroll', onIntroScroll, { passive: true });
+    window.addEventListener('resize', onIntroScroll);
+    onIntroScroll();
   }
+
+  // Entrada del hero cuando llega a la pantalla
+  const heroIO = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { document.body.classList.add('is-ready'); heroIO.disconnect(); }
+  }, { threshold: 0.2 });
+  heroIO.observe($('#inicio'));
 
   // ---------- Nav ----------
   const nav = $('#nav');
-  const onScroll = () => nav.classList.toggle('is-solid', window.scrollY > 24);
+  const onScroll = () => {
+    const introEnd = intro.offsetTop + intro.offsetHeight - 76;
+    nav.classList.toggle('is-on-dark', window.scrollY < introEnd);
+    nav.classList.toggle('is-solid', window.scrollY >= introEnd);
+  };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
