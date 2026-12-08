@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sangu Moreno · Sanguches de miga en San Rafael</title>
+<meta name="description" content="Más de 50 variedades de sanguches de miga. Armá tu pedido y mandalo por WhatsApp. Av. Moreno y San Luis, San Rafael, Mendoza.">
+<meta name="theme-color" content="#FFD682">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-intro">
+
+<!-- Intro: se arma el sándwich capa por capa, se corta y aparece la marca -->
+<div class="intro" id="intro" aria-hidden="true">
+  <svg class="squiggles squiggles--gold" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><use href="#squiggle-set"/></svg>
+  <div class="intro__stage">
+    <div class="intro__brand"><span>Sangu</span><span>Moreno</span></div>
+    <svg class="intro__sandwich" viewBox="0 0 400 300">
+      <defs>
+        <clipPath id="clipL"><rect x="0" y="0" width="200" height="300"/></clipPath>
+        <clipPath id="clipR"><rect x="200" y="0" width="200" height="300"/></clipPath>
+        <g id="sw">
+          <g class="lay" style="--i:0">
+            <rect x="40" y="230" width="320" height="22" fill="#FBF1DC"/>
+          </g>
+          <g class="lay" style="--i:1">
+            <path d="M36 206 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V220 H36Z" fill="#6FA83A"/>
+            <rect x="36" y="216" width="328" height="14" fill="#E2412F"/>
+            <circle cx="90" cy="223" r="2.6" fill="#FFD3A8"/><circle cx="170" cy="223" r="2.6" fill="#FFD3A8"/><circle cx="250" cy="223" r="2.6" fill="#FFD3A8"/><circle cx="320" cy="223" r="2.6" fill="#FFD3A8"/>
+          </g>
+          <g class="lay" style="--i:2">
+            <rect x="40" y="184" width="320" height="22" fill="#FBF1DC"/>
+            <rect x="40" y="203" width="320" height="3" fill="#EBD9B4"/>
+          </g>
+          <g class="lay" style="--i:3">
+            <path d="M36 160 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V172 H36Z" fill="#FFD34E"/>
+            <rect x="36" y="170" width="328" height="14" fill="#F2A7A0"/>
+          </g>
+          <g class="lay lay--top" style="--i:4">
+            <rect x="40" y="138" width="320" height="22" fill="#FBF1DC"/>
+            <rect x="40" y="157" width="320" height="3" fill="#EBD9B4"/>
+            <path d="M40 138 L200 62 L360 138 Z" fill="#FBF1DC" stroke="#D9A866" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M74 132 L200 76 L326 132" fill="none" stroke="#EBD9B4" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <rect class="lay lay--edge" style="--i:4" x="40" y="138" width="320" height="114" rx="5" fill="none" stroke="#D9A866" stroke-width="7"/>
+        </g>
+      </defs>
+      <ellipse class="intro__shadow" cx="200" cy="268" rx="170" ry="12" fill="#000" opacity=".28"/>
+      <g class="half half--l" clip-path="url(#clipL)"><use href="#sw"/></g>
+      <g class="half half--r" clip-path="url(#clipR)"><use href="#sw"/></g>
+    </svg>
+  </div>
+  <button class="intro__skip" type="button" id="skipIntro" tabindex="-1">Saltar intro</button>
+</div>
+
+<!-- Set de curvas de la marca, reutilizado en fondos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="squiggle-set" fill="none" stroke-width="56" stroke-linecap="round">
+      <path d="M-60 120 C 60 20, 180 220, 300 110 S 520 30, 600 150"/>
+      <path d="M780 40 C 880 160, 1020 -20, 1120 100 S 1260 220, 1300 160"/>
+      <path d="M700 520 C 780 430, 920 620, 1040 500 S 1180 440, 1260 560"/>
+      <path d="M-80 640 C 40 560, 160 760, 300 660 S 420 600, 480 700"/>
+      <path d="M420 860 C 460 760, 600 790, 620 700"/>
+      <path d="M320 330 C 380 270, 460 380, 540 320"/>
+      <path d="M980 300 C 1040 250, 1100 340, 1180 290"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#inicio" aria-label="Sangu Moreno, inicio"><span>Sangu</span><span>Moreno</span></a>
+    <nav class="nav__links" aria-label="Secciones">
+      <a href="#sabores">Sabores</a>
+      <a href="#menu">Menú</a>
+      <a href="#como-pedir">Cómo pedir</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <button class="btn btn--dark nav__cart" type="button" data-open-cart aria-label="Ver mi pedido">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z M9 7V6a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span class="nav__cart-label">Mi pedido</span>
+      <span class="badge" data-cart-count>0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <svg class="squiggles squiggles--butter" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#squiggle-set"/></svg>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="sticker">+50 variedades</span>
+        <h1 class="display reveal">Los mejores sanguches de miga de San Rafael</h1>
+        <p class="lead reveal">Triples de jamón cocido, crudo y vegetarianos, calientes, pizzas y más. Elegí tus gustos, armá el pedido y mandalo directo por WhatsApp.</p>
+        <div class="hero__cta reveal">
+          <a class="btn btn--dark btn--lg" href="#menu">Armar mi pedido</a>
+          <a class="btn btn--ghost btn--lg" href="#sabores">Ver sabores</a>
+        </div>
+        <p class="hero__status" data-open-status></p>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <div class="hero__plate" id="heroArt"></div>
+      </div>
+    </div>
+    <div class="ribbon" aria-hidden="true"><div class="ribbon__track" id="ribbon"></div></div>
+  </section>
+
+  <!-- FILOSOFÍA -->
+  <section class="philosophy">
+    <div class="wrap">
+      <p class="eyebrow">La fábrica de sándwiches</p>
+      <p class="philosophy__text">En Sangu creemos que un buen sanguche de miga <em>no se apura</em>: pan suave, relleno generoso y ese corte en triángulo que te hace volver por <em>uno más.</em></p>
+    </div>
+  </section>
+
+  <!-- SABORES -->
+  <section class="flavors" id="sabores">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Sabores</p>
+        <h2 class="title">Todos los gustos de miga</h2>
+        <p class="section-head__lead">Cuatro familias, más de cuarenta combinaciones. Tocá una para verla en el menú y sumarla al pedido.</p>
+      </div>
+      <div class="flavors__grid" id="flavorsGrid"></div>
+    </div>
+  </section>
+
+  <!-- MENÚ -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Menú</p>
+        <h2 class="title">Elegí y sumá</h2>
+        <p class="section-head__lead">Precios de la lista vigente. Sumá lo que quieras y al final te armamos el mensaje para WhatsApp.</p>
+      </div>
+      <div class="filters" role="tablist" aria-label="Categorías del menú" id="filters"></div>
+      <div class="menu__list" id="menuList" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAL -->
+  <section class="diff">
+    <svg class="squiggles squiggles--gold" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#squiggle-set"/></svg>
+    <div class="wrap">
+      <div class="section-head section-head--light">
+        <p class="eyebrow">Por qué Sangu</p>
+        <h2 class="title">Hechos como en una fábrica, pensados como en casa</h2>
+      </div>
+      <div class="diff__grid">
+        <article class="diff__item">
+          <span class="diff__num">+50</span>
+          <h3>Variedades</h3>
+          <p>De jamón cocido, crudo, vegetarianos y especiales como mortadela con pistacho o crudo en masa madre.</p>
+        </article>
+        <article class="diff__item">
+          <span class="diff__num">3</span>
+          <h3>Pisos de pan</h3>
+          <p>Triples bien armados, con el relleno que se ve desde el corte. Nada de sanguches tristes.</p>
+        </article>
+        <article class="diff__item">
+          <span class="diff__num">1</span>
+          <h3>Mensaje y listo</h3>
+          <p>Armás el pedido acá, lo mandás por WhatsApp y te confirmamos. Retirás en el local o te lo llevamos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Galería</p>
+        <h2 class="title">Así salen de la fábrica</h2>
+      </div>
+    </div>
+    <div class="gallery__track">
+      <figure class="g g--tall"><img src="img/manos.jpg" alt="Dos sanguches de miga sostenidos con la mano" loading="lazy"></figure>
+      <figure class="g"><img src="img/fanaticos.jpg" alt="Pila de sanguches triples" loading="lazy"></figure>
+      <figure class="g g--tall"><img src="img/hamburguesa.jpg" alt="Hamburguesa en pan casero" loading="lazy"></figure>
+      <figure class="g"><img src="img/pizza.jpg" alt="Pizza de muzzarella con aceitunas" loading="lazy"></figure>
+      <figure class="g g--tall"><img src="img/gigante.jpg" alt="Sanguche gigante de muchos pisos" loading="lazy"></figure>
+      <figure class="g"><img src="img/sanguche-papas.jpg" alt="Sanguche caliente con papas fritas" loading="lazy"></figure>
+      <figure class="g g--tall"><img src="img/nota.jpg" alt="Sanguches de miga con una nota" loading="lazy"></figure>
+      <figure class="g"><img src="img/fiestas.jpg" alt="Especial fiestas, sanguches de miga apilados" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- CÓMO PEDIR -->
+  <section class="steps" id="como-pedir">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Cómo pedir</p>
+        <h2 class="title">Tu pedido en cuatro pasos</h2>
+      </div>
+      <ol class="steps__list">
+        <li><span class="steps__n">1</span><h3>Elegí tus sabores</h3><p>Mirá el menú por categoría: triples, calientes, pizzas, tartas y más.</p></li>
+        <li><span class="steps__n">2</span><h3>Sumalos al pedido</h3><p>Tocá «Sumar» en cada uno y ajustá las cantidades en tu pedido.</p></li>
+        <li><span class="steps__n">3</span><h3>Mandalo por WhatsApp</h3><p>Elegí retiro o envío y se abre WhatsApp con el pedido ya escrito.</p></li>
+        <li><span class="steps__n">4</span><h3>Retirá o recibilo</h3><p>Te confirmamos el total y el horario. Pasás por el local o te lo llevamos.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN Y HORARIOS -->
+  <section class="visit" id="ubicacion">
+    <div class="wrap visit__grid">
+      <div class="visit__info">
+        <p class="eyebrow">Ubicación y horarios</p>
+        <h2 class="title">Nos encontrás en Av. Moreno y San Luis</h2>
+        <p class="visit__city">San Rafael, Mendoza</p>
+        <p class="hero__status visit__status" data-open-status></p>
+        <table class="hours" aria-label="Horarios de atención">
+          <tbody id="hoursBody"></tbody>
+        </table>
+        <div class="visit__cta">
+          <a class="btn btn--dark" href="https://maps.google.com/?q=Av.+Moreno+y+San+Luis,+San+Rafael,+Mendoza" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn btn--ghost" href="https://wa.me/5492604677070" target="_blank" rel="noopener">2604-677070</a>
+        </div>
+      </div>
+      <div class="visit__media">
+        <img src="img/local.jpg" alt="Frente del local Sangu Moreno, fábrica de sandwiches" loading="lazy">
+        <a class="visit__map" href="https://maps.google.com/?q=Av.+Moreno+y+San+Luis,+San+Rafael,+Mendoza" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11.2A6.5 6.5 0 0 1 18.5 9.8C18.5 14.9 12 21 12 21Z M12 12.3a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          Abrir en el mapa
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <svg class="squiggles squiggles--gold" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#squiggle-set"/></svg>
+  <div class="wrap footer__grid">
+    <div>
+      <a class="brand brand--xl" href="#inicio"><span>Sangu</span><span>Moreno</span></a>
+      <p class="footer__tag">Fábrica de sanguches de miga. San Rafael, Mendoza.</p>
+    </div>
+    <div class="footer__col">
+      <h3>Visitanos</h3>
+      <p>Av. Moreno y San Luis<br>San Rafael, Mendoza</p>
+      <p>Lunes a sábado<br>10 a 14 h y 19 a 23 h</p>
+    </div>
+    <div class="footer__col">
+      <h3>Pedidos</h3>
+      <p><a href="https://wa.me/5492604677070" target="_blank" rel="noopener">WhatsApp 2604-677070</a></p>
+      <p><a href="https://www.instagram.com/sangu.moreno/" target="_blank" rel="noopener">Instagram @sangu.moreno</a></p>
+    </div>
+  </div>
+  <div class="wrap footer__legal"><span>© 2026 Sangu Moreno</span><span>Demo de diseño</span></div>
+</footer>
+
+<!-- Barra flotante del pedido (celular) -->
+<button class="cartbar" type="button" data-open-cart id="cartbar" hidden>
+  <span><strong data-cart-count>0</strong> en tu pedido</span>
+  <span class="cartbar__total" data-cart-total>$0</span>
+</button>
+
+<!-- Pedido -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__scrim" data-close-cart></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer__head">
+      <h2 id="drawerTitle">Tu pedido</h2>
+      <button class="icon-btn" type="button" data-close-cart aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body">
+      <ul class="cart" id="cartList"></ul>
+      <div class="cart__empty" id="cartEmpty">
+        <p>Todavía no sumaste nada.</p>
+        <a class="btn btn--ghost" href="#menu" data-close-cart>Ver el menú</a>
+      </div>
+      <form class="order" id="orderForm" novalidate>
+        <fieldset class="seg">
+          <legend>¿Cómo lo querés?</legend>
+          <label><input type="radio" name="mode" value="retiro" checked><span>Retiro en el local</span></label>
+          <label><input type="radio" name="mode" value="envio"><span>Envío a domicilio</span></label>
+        </fieldset>
+        <label class="field"><span>Tu nombre</span><input name="nombre" autocomplete="name" required></label>
+        <label class="field" data-only="envio" hidden><span>Dirección</span><input name="direccion" autocomplete="street-address"></label>
+        <label class="field"><span>Para cuándo <small>(opcional)</small></span><input name="hora" placeholder="Ej: hoy a las 20 h"></label>
+        <fieldset class="seg">
+          <legend>Pago</legend>
+          <label><input type="radio" name="pago" value="Efectivo" checked><span>Efectivo</span></label>
+          <label><input type="radio" name="pago" value="Transferencia"><span>Transferencia</span></label>
+        </fieldset>
+        <label class="field"><span>Aclaraciones <small>(opcional)</small></span><textarea name="nota" rows="2" placeholder="Ej: cortados en cuadraditos"></textarea></label>
+      </form>
+    </div>
+    <div class="drawer__foot">
+      <div class="drawer__total"><span>Total estimado</span><strong data-cart-total>$0</strong></div>
+      <button class="btn btn--wa btn--lg btn--block" type="button" id="sendOrder">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19l-4 1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1.2 1.8.8c-.2 1.2-1.2 1.9-2.4 1.7-3-.5-5.4-2.9-5.9-5.9-.2-1.2.5-2.2 1.7-2.4l.8 1.8L9 9.5Z" fill="currentColor"/></svg>
+        Enviar pedido por WhatsApp
+      </button>
+      <p class="drawer__hint" id="orderHint" role="status"></p>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/menu.js"></script>
+<script src="js/illustrations.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
