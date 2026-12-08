@@ -1,3 +1,5 @@
+# CLAUDE.md — PAGINA WED
+
 ## Herramientas de diseño y cuándo usarlas
 
 1. Skills de Emil Kowalski (emil-design-eng y las demás de su colección): usalas para animaciones, transiciones, microinteracciones y para pulir los componentes. Antes de animar algo, decidí si de verdad hace falta animarlo y elegí bien el easing y la duración.
@@ -14,4 +16,3 @@
 - Yo te describo la web o la sección que quiero, y vos te encargás del diseño, el desarrollo y las pruebas.
 - Si una decisión de diseño no está clara, preguntame antes de inventar.
 - Al terminar, contame en pocas líneas qué hiciste y qué herramientas usaste.
-- Cuando exista el repositorio del proyecto, crear un CLAUDE.md en la raíz con exactamente estas reglas.
