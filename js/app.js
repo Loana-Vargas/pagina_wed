@@ -131,6 +131,7 @@
 
   // ---------- Pedido ----------
   let cart = {};
+  let refreshLink = () => {};
   try { cart = JSON.parse(localStorage.getItem('sangu-cart') || '{}'); } catch (e) { cart = {}; }
   Object.keys(cart).forEach(id => { if (!ITEMS[id]) delete cart[id]; });
 
@@ -157,7 +158,8 @@
     $('#cartbar').hidden = c === 0;
     $('#cartEmpty').hidden = c > 0;
     $('#orderForm').hidden = c === 0;
-    $('#sendOrder').disabled = c === 0;
+    $('#sendOrder').setAttribute('aria-disabled', c === 0);
+    refreshLink();
     $('#cartList').innerHTML = Object.entries(cart).map(([id, q]) => {
       const it = ITEMS[id];
       return `<li>
@@ -210,21 +212,8 @@
     $$('[data-only="envio"]', form).forEach(el => { el.hidden = !envio; });
   });
 
-  $('#sendOrder').addEventListener('click', () => {
-    const hint = $('#orderHint');
+  function orderURL() {
     const f = form.elements;
-    $$('.field', form).forEach(el => el.classList.remove('is-error'));
-    const missing = [];
-    if (!f.nombre.value.trim()) missing.push(f.nombre);
-    if (form.mode.value === 'envio' && !f.direccion.value.trim()) missing.push(f.direccion);
-    if (missing.length) {
-      missing.forEach(el => el.closest('.field').classList.add('is-error'));
-      hint.textContent = missing.length > 1 ? 'Completá tu nombre y la dirección.' : (missing[0] === f.nombre ? 'Completá tu nombre.' : 'Completá la dirección de envío.');
-      hint.classList.add('is-error');
-      missing[0].focus();
-      return;
-    }
-    hint.classList.remove('is-error');
     const lines = ['¡Hola Sangu Moreno! Quiero hacer este pedido:', ''];
     Object.entries(cart).forEach(([id, q]) => {
       const it = ITEMS[id];
@@ -236,9 +225,33 @@
     if (f.hora.value.trim()) lines.push(`Para: ${f.hora.value.trim()}`);
     lines.push(`Pago: ${form.pago.value}`);
     if (f.nota.value.trim()) lines.push(`Aclaraciones: ${f.nota.value.trim()}`);
-    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+    return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+  }
+  const send = $('#sendOrder');
+  refreshLink = () => { send.href = orderURL(); };
+  form.addEventListener('input', refreshLink);
+  form.addEventListener('change', refreshLink);
+
+  // Es un link real, así funciona en cualquier navegador; solo se frena si faltan datos.
+  send.addEventListener('click', e => {
+    const hint = $('#orderHint');
+    const f = form.elements;
+    $$('.field', form).forEach(el => el.classList.remove('is-error'));
+    if (!count()) { e.preventDefault(); return; }
+    const missing = [];
+    if (!f.nombre.value.trim()) missing.push(f.nombre);
+    if (form.mode.value === 'envio' && !f.direccion.value.trim()) missing.push(f.direccion);
+    if (missing.length) {
+      e.preventDefault();
+      missing.forEach(el => el.closest('.field').classList.add('is-error'));
+      hint.textContent = missing.length > 1 ? 'Completá tu nombre y la dirección.' : (missing[0] === f.nombre ? 'Completá tu nombre.' : 'Completá la dirección de envío.');
+      hint.classList.add('is-error');
+      missing[0].focus();
+      return;
+    }
+    hint.classList.remove('is-error');
+    send.href = orderURL();
     hint.textContent = 'Abriendo WhatsApp con tu pedido…';
-    window.open(url, '_blank', 'noopener');
   });
 
   renderCart();

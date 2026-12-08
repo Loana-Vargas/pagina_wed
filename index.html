@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sangu Moreno · Sanguches de miga en San Rafael</title>
+<meta name="claude:search" content="Demo de la web de Sangu Moreno, fábrica de sanguches de miga en San Rafael. Se ve una intro animada de un triple que se arma y se corta, el menú con filtros y botón Sumar, y un pedido que se manda por WhatsApp. Fondo amarillo manteca con curvas, marrón tostado y naranja.">
 <meta name="description" content="Más de 50 variedades de sanguches de miga. Armá tu pedido y mandalo por WhatsApp. Av. Moreno y San Luis, San Rafael, Mendoza.">
 <meta name="theme-color" content="#FFD682">
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
@@ -295,10 +296,10 @@
     </div>
     <div class="drawer__foot">
       <div class="drawer__total"><span>Total estimado</span><strong data-cart-total>$0</strong></div>
-      <button class="btn btn--wa btn--lg btn--block" type="button" id="sendOrder">
+      <a class="btn btn--wa btn--lg btn--block" id="sendOrder" href="https://wa.me/5492604677070" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19l-4 1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1.2 1.8.8c-.2 1.2-1.2 1.9-2.4 1.7-3-.5-5.4-2.9-5.9-5.9-.2-1.2.5-2.2 1.7-2.4l.8 1.8L9 9.5Z" fill="currentColor"/></svg>
         Enviar pedido por WhatsApp
-      </button>
+      </a>
       <p class="drawer__hint" id="orderHint" role="status"></p>
     </div>
   </aside>
